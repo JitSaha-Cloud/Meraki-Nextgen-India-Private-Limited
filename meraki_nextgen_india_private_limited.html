@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meraki Nextgen India Private Limited | Managed IT, Cloud, VoIP &amp; AI Automation</title>
+    <meta name="description" content="Meraki Nextgen India Private Limited provides Managed IT Services, End-Point Security, Cloud Computing, VoIP Telephony, Automation & AI Agents, and Project Management.">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans (with rock-solid system font fallbacks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== 1. CSS VARIABLES & RESET ==================== */
+        :root {
+            --bg-navy: #0B1623;
+            --bg-slate: #101F30;
+            --bg-card: #16283D;
+            --bg-card-hover: #1B314B;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-orange: rgba(243, 146, 0, 0.45);
+            --border-blue: rgba(0, 159, 227, 0.4);
+            --brand-blue: #009FE3;
+            --brand-purple: #8B1E82;
+            --brand-orange: #F39200;
+            --brand-green: #00A849;
+            --text-white: #F8FAFC;
+            --text-slate-200: #E2E8F0;
+            --text-slate-300: #CBD5E1;
+            --text-slate-400: #94A3B8;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --container-max: 1200px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-navy);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ==================== 2. LAYOUT UTILITIES ==================== */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--brand-orange);
+            margin-bottom: 0.625rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-white);
+        }
+
+        .section-subtitle {
+            margin-top: 0.875rem;
+            font-size: 1.05rem;
+            color: var(--text-slate-300);
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.6rem;
+            border-radius: var(--radius-md);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #F39200 0%, #DF7A00 100%);
+            color: #FFFFFF;
+            box-shadow: 0 6px 20px -4px rgba(243, 146, 0, 0.45);
+        }
+
+        .btn-orange:hover {
+            background: linear-gradient(135deg, #FFA31A 0%, #F39200 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px -4px rgba(243, 146, 0, 0.55);
+        }
+
+        .btn-outline {
+            background: rgba(22, 40, 61, 0.85);
+            color: #FFFFFF;
+            border-color: var(--border-blue);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 159, 227, 0.14);
+            border-color: var(--brand-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* ==================== 3. ON-LOAD "WE ARE HIRING!" MODAL ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(6, 13, 22, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 1;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-backdrop.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(180deg, #15263A 0%, #0F1D2E 100%);
+            border: 1px solid rgba(0, 159, 227, 0.35);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+            animation: modalPopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalPopIn {
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-top-bar {
+            height: 5px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 50%, var(--brand-orange) 100%);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-slate-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+        }
+
+        .modal-body {
+            padding: 2.25rem 1.75rem 2rem;
+            text-align: center;
+        }
+
+        .modal-logo-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(0, 168, 73, 0.16);
+            border: 1px solid rgba(0, 168, 73, 0.4);
+            color: #22C55E;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22C55E;
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.85rem;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-text {
+            margin-top: 0.75rem;
+            font-size: 0.96rem;
+            color: var(--text-slate-300);
+            line-height: 1.6;
+        }
+
+        .modal-text strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            margin-top: 1.65rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ==================== 4. STICKY NAVIGATION HEADER ==================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(11, 22, 35, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 78px;
+            gap: 1rem;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0;
+            transition: transform 0.2s ease;
+        }
+
+        .brand-link:hover {
+            transform: scale(1.015);
+        }
+
+        .brand-svg-nav {
+            height: 56px;
+            width: auto;
+        }
+
+        @media (min-width: 640px) {
+            .brand-svg-nav {
+                height: 62px;
+            }
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-slate-300);
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--brand-orange);
+        }
+
+        .mobile-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        .mobile-drawer {
+            display: none;
+            background: #0D1928;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem 1.5rem;
+        }
+
+        .mobile-drawer.is-open {
+            display: block;
+        }
+
+        .mobile-drawer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-drawer-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 500;
+            color: var(--text-slate-200);
+        }
+
+        .mobile-drawer-link:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #FFFFFF;
+        }
+
+        /* ==================== 5. HERO SECTION ==================== */
+        .hero-section {
+            position: relative;
+            padding: 5.5rem 0 5rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-section {
+                padding: 7.5rem 0 6.5rem;
+            }
+        }
+
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(0, 159, 227, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 30, 130, 0.06) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .hero-glow-blue {
+            position: absolute;
+            top: 15%;
+            left: 28%;
+            width: 360px;
+            height: 240px;
+            background: rgba(0, 159, 227, 0.16);
+            filter: blur(110px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-glow-purple {
+            position: absolute;
+            top: 22%;
+            right: 25%;
+            width: 340px;
+            height: 240px;
+            background: rgba(139, 30, 130, 0.18);
+            filter: blur(110px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(2.15rem, 5vw, 3.75rem);
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            color: #FFFFFF;
+        }
+
+        .brand-text-gradient {
+            background: linear-gradient(135deg, #009FE3 0%, #A8289C 52%, #F39200 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            margin: 1.5rem auto 0;
+            max-width: 660px;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text-slate-300);
+            line-height: 1.7;
+        }
+
+        .hero-cta-group {
+            margin-top: 2.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* ==================== 6. SERVICES SECTION ==================== */
+        .services-section {
+            padding: 5rem 0;
+            background-color: var(--bg-slate);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .service-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.75rem;
+            background: rgba(22, 40, 61, 0.72);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        @media (min-width: 640px) {
+            .service-card {
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            background: var(--bg-card-hover);
+            border-color: var(--border-orange);
+            box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.45);
+        }
+
+        .service-icon-box {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(243, 146, 0, 0.1);
+            border: 1px solid rgba(243, 146, 0, 0.32);
+            color: var(--brand-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-icon-box svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .service-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--brand-orange);
+            margin-bottom: 0.55rem;
+        }
+
+        .service-desc {
+            font-size: 0.95rem;
+            color: var(--text-slate-200);
+            line-height: 1.65;
+        }
+
+        /* ==================== 7. ABOUT SECTION ==================== */
+        .about-section {
+            padding: 4.5rem 0;
+        }
+
+        .about-card {
+            position: relative;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 2.5rem 1.75rem;
+            background: rgba(22, 40, 61, 0.65);
+            border: 1px solid rgba(0, 159, 227, 0.25);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .about-card {
+                padding: 3rem 3rem;
+            }
+        }
+
+        .about-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-blue), var(--brand-purple), var(--brand-orange));
+        }
+
+        .about-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #22C55E;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-heading {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: #FFFFFF;
+        }
+
+        .about-text {
+            margin: 1rem auto 0;
+            max-width: 720px;
+            font-size: 1.02rem;
+            color: var(--text-slate-300);
+            line-height: 1.72;
+        }
+
+        .about-text strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* ==================== 8. CONTACT & NETLIFY FORM SECTION ==================== */
+        .contact-section {
+            padding: 5rem 0;
+            background-color: var(--bg-slate);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (min-width: 960px) {
+            .contact-grid {
+                grid-template-columns: 5fr 7fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .contact-panel {
+            background: rgba(22, 40, 61, 0.72);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .contact-panel {
+                padding: 2.25rem;
+            }
+        }
+
+        .contact-company-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #FFFFFF;
+        }
+
+        .contact-company-sub {
+            font-size: 0.875rem;
+            color: var(--text-slate-400);
+            margin-top: 0.25rem;
+        }
+
+        .contact-info-list {
+            margin-top: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-info-icon {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-blue {
+            background: rgba(0, 159, 227, 0.14);
+            border: 1px solid rgba(0, 159, 227, 0.32);
+            color: var(--brand-blue);
+        }
+
+        .icon-green {
+            background: rgba(0, 168, 73, 0.14);
+            border: 1px solid rgba(0, 168, 73, 0.32);
+            color: #22C55E;
+        }
+
+        .icon-orange {
+            background: rgba(243, 146, 0, 0.14);
+            border: 1px solid rgba(243, 146, 0, 0.32);
+            color: var(--brand-orange);
+        }
+
+        .contact-info-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-slate-400);
+            margin-bottom: 0.15rem;
+        }
+
+        .contact-info-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #FFFFFF;
+            line-height: 1.55;
+            transition: color 0.2s ease;
+        }
+
+        a.contact-info-value:hover {
+            color: var(--brand-orange);
+        }
+
+        .hiring-callout-box {
+            margin-top: 1.75rem;
+            padding: 1.1rem 1.25rem;
+            border-radius: var(--radius-md);
+            background: rgba(11, 22, 35, 0.85);
+            border: 1px solid rgba(0, 168, 73, 0.35);
+        }
+
+        .hiring-callout-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #22C55E;
+        }
+
+        .hiring-callout-text {
+            margin-top: 0.45rem;
+            font-size: 0.85rem;
+            color: var(--text-slate-300);
+            line-height: 1.55;
+        }
+
+        /* Form Elements */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-slate-300);
+            margin-bottom: 0.5rem;
+        }
+
+        .required-star {
+            color: var(--brand-orange);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            background: rgba(11, 22, 35, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            font-size: 0.9375rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control::placeholder {
+            color: #64748B;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 3px rgba(0, 159, 227, 0.18);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 115px;
+        }
+
+        .hidden-field {
+            display: none !important;
+        }
+
+        .form-success-box {
+            display: none;
+            text-align: center;
+            padding: 2.5rem 1rem;
+        }
+
+        .form-success-box.is-visible {
+            display: block;
+        }
+
+        .success-check-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(0, 168, 73, 0.18);
+            border: 1px solid rgba(0, 168, 73, 0.45);
+            color: #22C55E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        /* ==================== 9. FOOTER ==================== */
+        .site-footer {
+            background-color: var(--bg-navy);
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.75rem 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.75rem;
+            text-align: center;
+        }
+
+        @media (min-width: 900px) {
+            .footer-inner {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        .footer-brand-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-brand-block {
+                flex-direction: row;
+                align-items: flex-start;
+                text-align: left;
+            }
+        }
+
+        .footer-logo-svg {
+            height: 54px;
+            width: auto;
+            flex-shrink: 0;
+        }
+
+        .footer-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: var(--text-slate-300);
+        }
+
+        .footer-copyright strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .footer-address {
+            font-size: 0.8rem;
+            color: var(--text-slate-400);
+        }
+
+        .footer-contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            font-size: 0.82rem;
+            color: var(--text-slate-300);
+            margin-top: 0.15rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-contact-row {
+                justify-content: flex-start;
+            }
+        }
+
+        .footer-contact-row a:hover {
+            color: var(--brand-orange);
+        }
+
+        .footer-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.9rem;
+            color: var(--text-slate-300);
+        }
+
+        .footer-nav a:hover {
+            color: var(--brand-orange);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. ON-LOAD "WE ARE HIRING!" MODAL PROMPT ==================== -->
+    <div id="hiring-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hiring-modal-title">
+        <div class="modal-card">
+            <div class="modal-top-bar"></div>
+
+            <!-- Close (X) Button -->
+            <button id="close-hiring-modal" type="button" class="modal-close-btn" aria-label="Close hiring prompt">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="modal-body">
+                <!-- Transparent Brand Monogram Mark -->
+                <div class="modal-logo-wrap">
+                    <svg width="108" height="42" viewBox="65 4 175 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="modalBlueGrad" x1="80" y1="60" x2="152" y2="10" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#009FE3"/>
+                                <stop offset="100%" stop-color="#00B8F5"/>
+                            </linearGradient>
+                            <linearGradient id="modalPurpleGrad" x1="142" y1="52" x2="222" y2="12" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#8B1E82"/>
+                                <stop offset="100%" stop-color="#A8289C"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M76 59 L104 14 C109 6 121 5 128 12 L156 37 L142 49 L121 30 L103 59 Z" fill="url(#modalBlueGrad)"/>
+                        <path d="M139 48 L175 12 C182 5 194 6 199 14 L226 59 L198 59 L186 37 L153 50 Z" fill="url(#modalPurpleGrad)"/>
+                        <path d="M81 62 C132 54 185 40 218 16 L220 19 C190 46 137 60 81 62 Z" fill="#F39200"/>
+                        <path d="M211 12 L228 7 L223 24 Z" fill="#00A849"/>
+                    </svg>
+                </div>
+
+                <div class="modal-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Announcement</span>
+                </div>
+
+                <h2 id="hiring-modal-title" class="modal-title">We Are Hiring!</h2>
+
+                <p class="modal-text">
+                    Join our growing team at <strong>Meraki Nextgen India Private Limited</strong>. Reach out to connect with us.
+                </p>
+
+                <div class="modal-actions">
+                    <a href="#contact" id="hiring-modal-cta" class="btn btn-orange">
+                        <span>Connect With Us</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. NAVIGATION HEADER ==================== -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <!-- Transparent Brand Logo -->
+            <a href="#" class="brand-link" aria-label="Meraki Nextgen India Private Limited Home">
+                <svg class="brand-svg-nav" viewBox="20 4 280 126" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Meraki Nextgen India Private Limited Logo">
+                    <defs>
+                        <linearGradient id="navBlueGrad" x1="80" y1="60" x2="152" y2="10" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#009FE3"/>
+                            <stop offset="100%" stop-color="#00B8F5"/>
+                        </linearGradient>
+                        <linearGradient id="navPurpleGrad" x1="142" y1="52" x2="222" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#8B1E82"/>
+                            <stop offset="100%" stop-color="#A8289C"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Blue Left Peak & Leg of M -->
+                    <path d="M76 59 L104 14 C109 6 121 5 128 12 L156 37 L142 49 L121 30 L103 59 Z" fill="url(#navBlueGrad)"/>
+                    <!-- Purple Right Peak & Leg of M -->
+                    <path d="M139 48 L175 12 C182 5 194 6 199 14 L226 59 L198 59 L186 37 L153 50 Z" fill="url(#navPurpleGrad)"/>
+                    <!-- Sweeping Orange Growth Swoosh -->
+                    <path d="M81 62 C132 54 185 40 218 16 L220 19 C190 46 137 60 81 62 Z" fill="#F39200"/>
+                    <!-- Green Upward Arrow Tip -->
+                    <path d="M211 12 L228 7 L223 24 Z" fill="#00A849"/>
+
+                    <!-- MERAKI Custom Geometric Lettering (Crisp White on Dark Navy) -->
+                    <path d="M32 88 V67 H37.5 L45.5 78.5 L53.5 67 H59 V88 H53.8 V75.2 L45.5 86.5 L37.2 75.2 V88 H32 Z" fill="#FFFFFF"/>
+                    <path d="M73 88 V67 H95 V71.3 H78.5 V75.3 H92.5 V79.4 H78.5 V83.7 H95.5 V88 H73 Z" fill="#FFFFFF"/>
+                    <path d="M109 88 V67 H123.5 C128.5 67 131.5 69.5 131.5 73.6 C131.5 76.9 129.5 79.1 126.1 79.8 L132.5 88 H126.1 L120.4 80.3 H114.5 V88 H109 Z M114.5 76.2 H122.8 C125.1 76.2 126.3 75.2 126.3 73.6 C126.3 72 125.1 71.1 122.8 71.1 H114.5 V76.2 Z" fill="#FFFFFF"/>
+                    <path d="M143 88 L156.2 67 H161.8 L175 88 H168.8 L159 72.1 L149.2 88 H143 Z" fill="#FFFFFF"/>
+                    <polygon points="153.5,88 159,79 164.5,88" fill="#F39200"/>
+                    <path d="M187 88 V67 H192.5 V76.1 L202.8 67 H209.8 L198.2 77 L210.5 88 H203.3 L192.5 78.2 V88 H187 Z" fill="#FFFFFF"/>
+                    <path d="M222 88 V67 H227.6 V88 H222 Z" fill="#FFFFFF"/>
+
+                    <!-- Side Rules flanking NEXTGEN -->
+                    <line x1="32" y1="103" x2="74" y2="103" stroke="#94A3B8" stroke-width="1.6"/>
+                    <line x1="246" y1="103" x2="288" y2="103" stroke="#94A3B8" stroke-width="1.6"/>
+
+                    <!-- NEXT (Orange) GEN (Green) -->
+                    <text x="160" y="107.5" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="14.5" letter-spacing="4.8">
+                        <tspan fill="#F39200">NEXT</tspan><tspan fill="#00A849">GEN</tspan>
+                    </text>
+
+                    <!-- INDIA PRIVATE LIMITED -->
+                    <text x="160" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="9.5" letter-spacing="3.5" fill="#CBD5E1">INDIA PRIVATE LIMITED</text>
+                </svg>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#contact" class="btn btn-orange btn-sm">
+                    <span>Get in Touch</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" type="button" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+                <svg id="menu-icon-close" style="display:none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="mobile-drawer">
+            <div class="mobile-drawer-list">
+                <a href="#services" class="mobile-drawer-link">Services</a>
+                <a href="#about" class="mobile-drawer-link">About</a>
+                <a href="#contact" class="mobile-drawer-link">Contact</a>
+                <a href="#contact" class="btn btn-orange btn-full" style="margin-top:0.5rem;">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 3. HERO SECTION ==================== -->
+        <section class="hero-section">
+            <div class="hero-grid-bg"></div>
+            <div class="hero-glow-blue"></div>
+            <div class="hero-glow-purple"></div>
+
+            <div class="container hero-content">
+                <h1 class="hero-title">
+                    Meraki <span class="brand-text-gradient">Nextgen</span> India Private Limited
+                </h1>
+
+                <p class="hero-description">
+                    Empowering modern organizations with proactive managed IT services, endpoint protection, Microsoft Azure cloud infrastructure, VoIP telephony, and intelligent AI automation.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#services" class="btn btn-orange">
+                        <span>Explore Services</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <span>Get in Touch</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SERVICES SECTION ==================== -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow">Our Core Capabilities</span>
+                    <h2 class="section-title">Managed IT, Telecoms &amp; Intelligent Automation</h2>
+                    <p class="section-subtitle">
+                        Comprehensive technology management and strategic consulting built to keep your business secure, connected, and ahead.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- 1. MANAGED IT SERVICES -->
+                    <article class="service-card">
+                        <div class="service-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="15" rx="2"></rect>
+                                <line x1="3" y1="8" x2="21" y2="8"></line>
+                                <path d="M14.5 11.5l-5 5"></path>
+                                <path d="M10 11a2 2 0 012.8 2.8l-1.3 1.3a2 2 0 01-2.8-2.8"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Managed IT Services</h3>
+                            <p class="service-desc">
+                                Proactive maintenance and monitoring that keeps your computers, servers, and users up and running.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 2. END-POINT SECURITY -->
+                    <article class="service-card">
+                        <div class="service-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l7 3v5c0 4.97-3.05 9.18-7 10.5C8.05 20.18 5 15.97 5 11V6l7-3z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="service-title">End-Point Security</h3>
+                            <p class="service-desc">
+                                With expertise in managed end-point security, our certified professionals keep your business protected with advanced security protocols at all times.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 3. CLOUD COMPUTING -->
+                    <article class="service-card">
+                        <div class="service-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6.5 17h11a4 4 0 00.5-7.97A5.5 5.5 0 007.2 7.5 4.5 4.5 0 006.5 17z"></path>
+                                <circle cx="12" cy="12" r="2"></circle>
+                                <line x1="8" y1="20" x2="16" y2="20"></line>
+                                <line x1="12" y1="17" x2="12" y2="20"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Cloud Computing</h3>
+                            <p class="service-desc">
+                                Managed Microsoft Azure. Server infrastructure in the cloud. Migration, Optimisation, Monitoring &amp; Protection.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 4. CONNECTIVITY & TELECOMS -->
+                    <article class="service-card">
+                        <div class="service-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="1.5"></circle>
+                                <path d="M8.8 5.2a4.5 4.5 0 016.4 0"></path>
+                                <path d="M6.5 3a7.8 7.8 0 0111 0"></path>
+                                <path d="M10 21l2-11.5L14 21"></path>
+                                <line x1="9" y1="17" x2="15" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Connectivity &amp; Telecoms</h3>
+                            <p class="service-desc">
+                                VoIP telephony and business connectivity solutions tailored to keep your communications reliable and a step ahead.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 5. AUTOMATION & AI AGENTS -->
+                    <article class="service-card">
+                        <div class="service-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                                <line x1="10" y1="14" x2="14" y2="14"></line>
+                                <line x1="9" y1="4" x2="9" y2="7"></line>
+                                <line x1="15" y1="4" x2="15" y2="7"></line>
+                                <line x1="9" y1="17" x2="9" y2="20"></line>
+                                <line x1="15" y1="17" x2="15" y2="20"></line>
+                                <line x1="4" y1="9" x2="7" y2="9"></line>
+                                <line x1="4" y1="15" x2="7" y2="15"></line>
+                                <line x1="17" y1="9" x2="20" y2="9"></line>
+                                <line x1="17" y1="15" x2="20" y2="15"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Automation &amp; AI Agents</h3>
+                            <p class="service-desc">
+                                Custom AI agents, intelligent workflow automation, and automated support pipelines that eliminate repetitive manual tasks and accelerate business operations.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 6. PROJECT MANAGEMENT & CONSULTING -->
+                    <article class="service-card">
+                        <div class="service-icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"></path>
+                                <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                                <polyline points="9 14 11 16 15 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="service-title">Project Management &amp; Consulting</h3>
+                            <p class="service-desc">
+                                End-to-end technical project delivery, IT roadmaps, infrastructure audits, and strategic technology consulting aligned with your business objectives.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ABOUT SECTION ==================== -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-card">
+                    <span class="about-eyebrow">About Meraki Nextgen</span>
+                    <h2 class="about-heading">Reliable Technology Execution &amp; Next-Gen Innovation</h2>
+                    <p class="about-text">
+                        <strong>Meraki Nextgen India Private Limited</strong> combines dependable IT management, cloud security, and VoIP telecoms with modern AI agent automation and disciplined project management—helping organizations scale securely and efficiently.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. CONTACT & NETLIFY FORM SECTION ==================== -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow">Contact &amp; Careers</span>
+                    <h2 class="section-title">Get in Touch With Us</h2>
+                    <p class="section-subtitle">
+                        Reach out to discuss managed IT, cloud migrations, VoIP telephony, AI automation, or career opportunities at Meraki Nextgen.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Left Column: Official Contact Information -->
+                    <div class="contact-panel">
+                        <h3 class="contact-company-name">Meraki Nextgen India Private Limited</h3>
+                        <p class="contact-company-sub">Corporate Office &amp; Support Desk</p>
+
+                        <div class="contact-info-list">
+                            <!-- Email -->
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon icon-blue" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="contact-info-label">Email</span>
+                                    <a href="mailto:office@merakinextgen.in" class="contact-info-value">office@merakinextgen.in</a>
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon icon-green" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="contact-info-label">Phone</span>
+                                    <a href="tel:+919123363410" class="contact-info-value">+91 9123363410</a>
+                                </div>
+                            </div>
+
+                            <!-- Office Address -->
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon icon-orange" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="contact-info-label">Office Address</span>
+                                    <p class="contact-info-value" style="font-weight:400; color:var(--text-slate-200);">
+                                        1403, 14th Floor, Arch Square X2,<br>
+                                        EP Block, Sector V, Bidhannagar,<br>
+                                        Kolkata, West Bengal 700091, India
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hiring-callout-box">
+                            <div class="hiring-callout-title">
+                                <span class="pulse-dot"></span>
+                                <span>Careers at Meraki Nextgen</span>
+                            </div>
+                            <p class="hiring-callout-text">
+                                We are hiring! Select <strong style="color:#FFFFFF;">&ldquo;Careers / General Application&rdquo;</strong> in the form or email us directly to connect.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Netlify Contact Form -->
+                    <div class="contact-panel">
+                        <!-- Confirmation Feedback -->
+                        <div id="form-success-message" class="form-success-box">
+                            <div class="success-check-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:#FFFFFF;">Message Sent</h3>
+                            <p style="margin-top:0.5rem; color:var(--text-slate-300); max-width:420px; margin-left:auto; margin-right:auto;">
+                                Thank you for contacting <strong style="color:#FFFFFF;">Meraki Nextgen India Private Limited</strong>. Our team will get back to you shortly.
+                            </p>
+                            <button type="button" id="reset-form-btn" class="btn btn-outline btn-sm" style="margin-top:1.5rem;">
+                                Send Another Message
+                            </button>
+                        </div>
+
+                        <!-- Netlify Form -->
+                        <form id="netlify-contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                            <input type="hidden" name="form-name" value="contact" />
+                            <p class="hidden-field">
+                                <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" /></label>
+                            </p>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="full-name" class="form-label">Full Name <span class="required-star">*</span></label>
+                                    <input type="text" id="full-name" name="name" required placeholder="Your full name" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="work-email" class="form-label">Email Address <span class="required-star">*</span></label>
+                                    <input type="email" id="work-email" name="email" required placeholder="you@company.com" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="phone-number" class="form-label">Phone Number</label>
+                                    <input type="tel" id="phone-number" name="phone" placeholder="+91 98765 43210" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="service-interest" class="form-label">Service / Inquiry Type</label>
+                                    <select id="service-interest" name="service" class="form-control">
+                                        <option value="Managed IT Services">Managed IT Services</option>
+                                        <option value="End-Point Security">End-Point Security</option>
+                                        <option value="Cloud Computing (Azure)">Cloud Computing (Azure)</option>
+                                        <option value="Connectivity & Telecoms">Connectivity &amp; Telecoms</option>
+                                        <option value="Automation & AI Agents">Automation &amp; AI Agents</option>
+                                        <option value="Project Management & Consulting">Project Management &amp; Consulting</option>
+                                        <option value="Careers / General Application">Careers / General Application</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="project-details" class="form-label">Message <span class="required-star">*</span></label>
+                                <textarea id="project-details" name="message" required placeholder="Tell us about your IT infrastructure, automation goals, or inquiry..." class="form-control"></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="btn btn-orange btn-full">
+                                <span>Send Message</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand-block">
+                <a href="#" aria-label="Meraki Nextgen India Private Limited">
+                    <svg class="footer-logo-svg" viewBox="20 4 280 126" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Meraki Nextgen India Private Limited">
+                        <path d="M76 59 L104 14 C109 6 121 5 128 12 L156 37 L142 49 L121 30 L103 59 Z" fill="#009FE3"/>
+                        <path d="M139 48 L175 12 C182 5 194 6 199 14 L226 59 L198 59 L186 37 L153 50 Z" fill="#8B1E82"/>
+                        <path d="M81 62 C132 54 185 40 218 16 L220 19 C190 46 137 60 81 62 Z" fill="#F39200"/>
+                        <path d="M211 12 L228 7 L223 24 Z" fill="#00A849"/>
+                        <path d="M32 88 V67 H37.5 L45.5 78.5 L53.5 67 H59 V88 H53.8 V75.2 L45.5 86.5 L37.2 75.2 V88 H32 Z" fill="#FFFFFF"/>
+                        <path d="M73 88 V67 H95 V71.3 H78.5 V75.3 H92.5 V79.4 H78.5 V83.7 H95.5 V88 H73 Z" fill="#FFFFFF"/>
+                        <path d="M109 88 V67 H123.5 C128.5 67 131.5 69.5 131.5 73.6 C131.5 76.9 129.5 79.1 126.1 79.8 L132.5 88 H126.1 L120.4 80.3 H114.5 V88 H109 Z M114.5 76.2 H122.8 C125.1 76.2 126.3 75.2 126.3 73.6 C126.3 72 125.1 71.1 122.8 71.1 H114.5 V76.2 Z" fill="#FFFFFF"/>
+                        <path d="M143 88 L156.2 67 H161.8 L175 88 H168.8 L159 72.1 L149.2 88 H143 Z" fill="#FFFFFF"/>
+                        <polygon points="153.5,88 159,79 164.5,88" fill="#F39200"/>
+                        <path d="M187 88 V67 H192.5 V76.1 L202.8 67 H209.8 L198.2 77 L210.5 88 H203.3 L192.5 78.2 V88 H187 Z" fill="#FFFFFF"/>
+                        <path d="M222 88 V67 H227.6 V88 H222 Z" fill="#FFFFFF"/>
+                        <line x1="32" y1="103" x2="74" y2="103" stroke="#94A3B8" stroke-width="1.6"/>
+                        <line x1="246" y1="103" x2="288" y2="103" stroke="#94A3B8" stroke-width="1.6"/>
+                        <text x="160" y="107.5" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="14.5" letter-spacing="4.8">
+                            <tspan fill="#F39200">NEXT</tspan><tspan fill="#00A849">GEN</tspan>
+                        </text>
+                        <text x="160" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="9.5" letter-spacing="3.5" fill="#CBD5E1">INDIA PRIVATE LIMITED</text>
+                    </svg>
+                </a>
+
+                <div class="footer-meta">
+                    <p class="footer-copyright">
+                        &copy; 2026 <strong>Meraki Nextgen India Private Limited</strong>. All rights reserved.
+                    </p>
+                    <p class="footer-address">
+                        1403, 14th Floor, Arch Square X2, EP Block, Sector V, Bidhannagar, Kolkata, West Bengal 700091, India
+                    </p>
+                    <div class="footer-contact-row">
+                        <a href="mailto:office@merakinextgen.in">office@merakinextgen.in</a>
+                        <span style="color:#475569;">&bull;</span>
+                        <a href="tel:+919123363410">+91 9123363410</a>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer Navigation">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- ==================== 8. INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. On-Load "We Are Hiring!" Modal Prompt
+            const hiringModal = document.getElementById('hiring-modal');
+            const closeHiringModalBtn = document.getElementById('close-hiring-modal');
+            const hiringModalCta = document.getElementById('hiring-modal-cta');
+            const serviceSelect = document.getElementById('service-interest');
+
+            function closeHiringModal() {
+                if (!hiringModal) return;
+                hiringModal.classList.add('is-hidden');
+                setTimeout(() => {
+                    hiringModal.style.display = 'none';
+                }, 260);
+            }
+
+            if (closeHiringModalBtn) {
+                closeHiringModalBtn.addEventListener('click', closeHiringModal);
+            }
+
+            if (hiringModal) {
+                hiringModal.addEventListener('click', (e) => {
+                    if (e.target === hiringModal) {
+                        closeHiringModal();
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && hiringModal && hiringModal.style.display !== 'none') {
+                    closeHiringModal();
+                }
+            });
+
+            if (hiringModalCta) {
+                hiringModalCta.addEventListener('click', () => {
+                    if (serviceSelect) {
+                        serviceSelect.value = 'Careers / General Application';
+                    }
+                    closeHiringModal();
+                });
+            }
+
+            // 2. Mobile Navigation Drawer
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileDrawerLinks = document.querySelectorAll('.mobile-drawer-link, #mobile-menu .btn');
+
+            function toggleMobileMenu(forceClose = false) {
+                const isOpen = mobileMenu.classList.contains('is-open');
+                if (forceClose || isOpen) {
+                    mobileMenu.classList.remove('is-open');
+                    iconOpen.style.display = 'block';
+                    iconClose.style.display = 'none';
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    mobileMenu.classList.add('is-open');
+                    iconOpen.style.display = 'none';
+                    iconClose.style.display = 'block';
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+            }
+
+            mobileDrawerLinks.forEach((link) => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            // 3. Netlify Form AJAX Submission + Confirmation State
+            const contactForm = document.getElementById('netlify-contact-form');
+            const successBox = document.getElementById('form-success-message');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const originalHTML = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span>Sending...</span>';
+
+                    const formData = new FormData(contactForm);
+                    const encodedData = new URLSearchParams(formData).toString();
+
+                    try {
+                        await fetch('/', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: encodedData
+                        });
+                    } catch (err) {
+                        // Graceful fallback when previewed outside Netlify
+                    } finally {
+                        contactForm.style.display = 'none';
+                        successBox.classList.add('is-visible');
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalHTML;
+                    }
+                });
+            }
+
+            if (resetFormBtn) {
+                resetFormBtn.addEventListener('click', () => {
+                    successBox.classList.remove('is-visible');
+                    contactForm.style.display = 'block';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
